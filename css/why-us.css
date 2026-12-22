@@ -1,0 +1,68 @@
+/* =========================================================================
+   why-us.css — «Почему мы»: 4 преимущества с иконками.
+   Подключать после magicbanner.css.
+   ========================================================================= */
+
+.why-us {
+  padding-block: clamp(16px, 3vw, 32px);
+  padding-top: 0;
+}
+
+.why-us__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 1.5vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-us__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md, 16px);
+  min-width: 0;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--radius-md, 8px);
+  padding: clamp(12px, 1.5vw, 18px) clamp(14px, 1.8vw, 22px);
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, #222);
+}
+
+.why-us__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary, #0057b8);
+}
+
+.why-us__icon g {
+  stroke: currentColor;
+}
+
+.why-us__text {
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.35;
+}
+
+/* Планшет: 2 колонки */
+@media (min-width: 640px) {
+  .why-us__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Десктоп: 4 колонки */
+@media (min-width: 1024px) {
+  .why-us__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Тёмная тема: акценты иконок берут --color-primary (светло-синий),
+   фон/рамка уже из var() и меняются автоматически. */
+:root[data-theme="dark"] .why-us__item {
+  background-color: var(--color-surface, #16212c);
+}
+

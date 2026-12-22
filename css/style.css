@@ -1,0 +1,2692 @@
+/* =========================================================================
+   ЕДИНЫЙ ФАЙЛ СТИЛЕЙ
+   Порядок склейки: style.css → responsive.css → shop-ui.css
+   ВАЖНО: порядок менять нельзя — shop-ui.css намеренно перекрывает
+   правила responsive.css и style.css (шапка, сетки, тёмная тема и т.д.).
+   ========================================================================= */
+
+
+/* =========================================================================
+   ФАЙЛ 1/3 — style.css
+   ========================================================================= */
+
+/* ===============================
+1. Переменные проекта
+   =============================== */
+
+:root {
+  /* Основные цвета проекта */
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-muted: #666666;
+  --color-primary: #0057b8;
+  --color-primary-dark: #003f86;
+  --color-border: #dddddd;
+  --color-surface: #f7f7f7;
+  --color-surface-accent: #eef5ff;
+  --color-danger: #b00020;
+  --color-success: #168a2f;
+  --color-success-bg: #eefaf0;
+  --color-white: #ffffff;
+
+  /* Отступы */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Скругления */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  /* Размеры */
+  --container-width: 1100px;
+}
+
+/* ===============================
+   2. Базовые стили
+   =============================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background-color: var(--color-bg);
+}
+
+header,
+main,
+footer {
+  padding: var(--space-lg);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-surface);
+}
+
+footer {
+  background-color: var(--color-surface);
+}
+
+/* ===============================
+   3. Общие элементы интерфейса
+   =============================== */
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* Шапка сайта */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 16px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Логотип */
+
+.site-header__logo {
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Навигация */
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+
+  color: var(--color-primary);
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-nav__link:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+.site-nav__link--active {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+
+/* ===============================
+   4. Компоненты страницы
+   =============================== */
+
+.hero {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-surface-accent);
+}
+
+.section {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+
+.section h2 {
+  margin-top: 0;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+}
+
+.product-card .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.product-card:hover {
+  border-color: var(--color-primary);
+}
+
+.product-card h3 {
+  margin-top: 0;
+}
+
+.button {
+  display: inline-block;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-white);
+  text-decoration: none;
+  background-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aside-info {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  border-left: 4px solid var(--color-primary);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+}
+
+/* ===============================
+   5. Форма и модальное окно
+   =============================== */
+
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.flex-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 90px;
+}
+
+.order-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.form-field {
+  margin-bottom: var(--space-md);
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.form-field input[type="checkbox"] {
+  width: auto;
+}
+
+.form-field small {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+  border-color: var(--color-primary);
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible,
+.form-actions button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.success-message {
+  max-width: var(--container-width);
+  margin: var(--space-lg) auto;
+  border-left: 4px solid var(--color-success);
+  padding: var(--space-md);
+  background-color: var(--color-success-bg);
+}
+
+.breadcrumbs {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-md);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.breadcrumbs a {
+  color: var(--color-primary);
+}
+
+.breadcrumbs span::before {
+  content: " / ";
+  color: var(--color-muted);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===============================
+   6. Каталог и сетка товаров
+   =============================== */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-areas: "filters products";
+  align-items: start;
+  gap: var(--space-lg);
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+
+.catalog-filters {
+  grid-area: filters;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-lg);
+}
+
+.filters-form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.filters-form fieldset {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+}
+
+.filters-form legend {
+  font-weight: 700;
+}
+
+.filters-form label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  cursor: pointer;
+}
+
+.filters-form input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font: inherit;
+}
+
+/* Ряд с категорией и кнопкой скрытия подкатегорий на одной линии */
+.filters-category-row {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: var(--space-sm);
+}
+
+.filters-category-row label {
+  margin-bottom: 0;
+}
+
+.filters-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.filters-toggle:hover {
+  color: var(--color-text);
+}
+
+.filters-subcategories {
+  margin: calc(var(--space-sm) * -1) 0 var(--space-sm) var(--space-md);
+  padding-left: var(--space-sm);
+  border-left: 2px solid var(--color-border);
+}
+
+.filters-subcategories[hidden] {
+  display: none;
+}
+
+.filters-subcategories label {
+  margin-bottom: var(--space-sm);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+}
+
+.product-card:hover {
+  border-color: var(--color-primary);
+}
+
+.product-card--featured {
+  border-color: var(--color-primary);
+}
+
+.product-card--discount {
+  border-color: var(--color-danger);
+}
+
+.product-card__title {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.product-card__description {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.product-card__price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.product-card--discount .product-card__price {
+  color: var(--color-danger);
+}
+
+.product-card__button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.breadcrumbs {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-md);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.breadcrumbs__link {
+  color: var(--color-primary);
+}
+
+.breadcrumbs__current::before {
+  content: " / ";
+  color: var(--color-muted);
+}
+
+
+/* =========================================================================
+   ФАЙЛ 2/3 — responsive.css
+   ========================================================================= */
+
+/*
+  Адаптивные стили для контрольной работы №3.
+  Подход: Mobile First.
+  Базовые стили рассчитаны на мобильный экран.
+  Расширения добавляются через min-width медиазапросы.
+
+  Содержание:
+  1. Базовые правила
+  2. Контейнеры и секции
+  3. Шапка и навигация
+  4. Hero-блок
+  5. Сетка карточек
+  6. Каталог и фильтр
+  7. Изображения
+  8. Форма заявки (страница order.html)
+  9. Модальное окно
+  10. Страница товара и таблица характеристик
+*/
+
+/* ===============================
+   1. Базовые правила
+   =============================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ===============================
+   2. Контейнеры и секции
+   =============================== */
+
+/*
+  В style.css у main есть padding по бокам, а блоки внутри main
+  имеют собственную ширину. Чтобы поля на мобильном экране не
+  складывались (24px + 32px), боковой padding у main убираем,
+  а отступ от краёв экрана задаёт width: min(100% - 32px, ...).
+*/
+main {
+  padding-inline: 0;
+}
+
+.container,
+.main,
+.section,
+main > * {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(24px, 5vw, 64px);
+}
+
+/* ===============================
+   3. Шапка и навигация
+   =============================== */
+
+.site-header__inner {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm, 8px);
+  padding: 12px 16px;
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm, 8px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 12px 16px;
+}
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md, 16px);
+    padding: 16px 24px;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .site-nav__link {
+    display: inline-block;
+    padding: 10px 16px;
+  }
+}
+
+/*
+  Sticky-шапка: на мобильном экране отключена, потому что
+  меню в колонку занимает много места. Включается с 768px.
+*/
+.site-header {
+  position: static;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+}
+
+/* ===============================
+   4. Hero-блок
+   =============================== */
+
+.hero {
+  display: grid;
+  gap: var(--space-lg, 24px);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-md, 16px);
+  justify-items: start;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 56px);
+  line-height: 1.1;
+}
+
+.hero__text {
+  margin: 0;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: var(--radius-md, 8px);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  }
+}
+
+/* ===============================
+   5. Сетка карточек
+   =============================== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__title a:hover {
+  color: var(--color-primary, #0057b8);
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   6. Каталог и боковой фильтр
+   =============================== */
+
+/*
+  В style.css каталог описан через grid-template-areas с двумя колонками.
+  На мобильном экране перестраиваем его в одну колонку:
+  фильтр сверху, товары под ним.
+*/
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg, 24px);
+}
+
+.catalog-filters {
+  order: -1;
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 88px;
+    order: initial;
+  }
+
+  /*
+    Рядом с фильтром товарам остаётся меньше места,
+    поэтому колонок здесь на одну меньше, чем на главной.
+  */
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.filters-form input[type="number"] {
+  min-height: 44px;
+}
+
+/* ===============================
+   7. Изображения
+   =============================== */
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md, 8px);
+}
+
+/* ===============================
+   8. Форма заявки (order.html)
+   =============================== */
+
+.order-form {
+  display: grid;
+  gap: var(--space-md, 16px);
+  max-width: 800px;
+}
+
+.order-form__group {
+  display: grid;
+  gap: var(--space-xs, 8px);
+  align-content: start;
+}
+
+.order-form__label {
+  font-weight: 700;
+}
+
+.order-form__input,
+.order-form__textarea,
+.order-form__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--color-bg, #fff);
+  font: inherit;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__input:hover,
+.order-form__textarea:hover,
+.order-form__select:hover {
+  border-color: var(--color-primary, #0057b8);
+}
+
+.order-form__input:focus-visible,
+.order-form__textarea:focus-visible,
+.order-form__select:focus-visible {
+  outline: 2px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+.order-form__hint {
+  color: var(--color-muted, #666);
+}
+
+.order-form__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm, 8px);
+}
+
+.order-form__checkbox input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.order-form__submit {
+  min-height: 44px;
+  padding-inline: var(--space-lg, 24px);
+  font: inherit;
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__group--wide {
+    grid-column: 1 / -1;
+  }
+
+  .order-form__submit {
+    justify-self: start;
+  }
+}
+
+/* ===============================
+   9. Модальное окно
+   =============================== */
+
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
+.order-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.order-confirmation__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background-color: rgb(0 0 0 / 0.5);
+}
+
+.order-confirmation {
+  width: min(100%, 480px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
+}
+
+.order-confirmation h2 {
+  margin: 0 0 var(--space-sm);
+}
+
+.order-confirmation p {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.order-confirmation .button {
+  min-height: 44px;
+}
+
+/* Поля и кнопки в окне должны быть удобны для нажатия пальцем */
+.form-field input:not([type="checkbox"]),
+.form-field select {
+  min-height: 44px;
+}
+
+.form-actions {
+  flex-wrap: wrap;
+}
+
+.form-actions button {
+  min-height: 44px;
+  padding: 0 var(--space-lg, 24px);
+  border: 1px solid var(--color-primary, #0057b8);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--color-white, #fff);
+  color: var(--color-primary, #0057b8);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-actions button[type="submit"] {
+  background-color: var(--color-primary, #0057b8);
+  color: var(--color-white, #fff);
+}
+
+.form-actions button:hover {
+  border-color: var(--color-primary-dark, #003f86);
+}
+
+.form-actions button[type="submit"]:hover {
+  background-color: var(--color-primary-dark, #003f86);
+}
+
+@media (max-width: 479px) {
+  .form-actions button {
+    flex: 1 1 100%;
+  }
+}
+
+/* ===============================
+   10. Страница товара и таблица
+   =============================== */
+
+.product-details {
+  display: grid;
+  gap: var(--space-lg, 24px);
+}
+
+.product-details__info {
+  display: grid;
+  gap: var(--space-md, 16px);
+  align-content: start;
+  justify-items: start;
+}
+
+.product-details__title,
+.product-details__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-details__price {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700;
+}
+
+.product-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.product-details__actions .button {
+  min-height: 44px;
+}
+
+.product-details__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md, 8px);
+}
+
+@media (min-width: 768px) {
+  .product-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.product-table caption {
+  padding-bottom: var(--space-sm, 8px);
+  font-weight: 700;
+  text-align: left;
+}
+
+.product-table th,
+.product-table td {
+  padding: 12px;
+  border: 1px solid var(--color-border, #ddd);
+  text-align: left;
+}
+
+.product-table th {
+  background-color: var(--color-surface, #f7f7f7);
+}
+
+
+/* =========================================================================
+   ФАЙЛ 3/3 — shop-ui.css
+   Подключается ПОСЛЕДНИМ: правила ниже намеренно перекрывают
+   мобильную колонку шапки из responsive.css и др.
+   ========================================================================= */
+
+/*
+  shop-ui.css — шапка (логотип, поиск, иконки), модальное окно
+  корзины/избранного, виджет «Мастер онлайн», уведомления, тёмная тема.
+
+  Содержание:
+  1. Утилиты
+  2. Тёмная тема
+  3. Шапка: сетка и логотип
+  4. Поиск
+  5. Кнопки-иконки и бейджи
+  6. Карточки товаров: действия
+  7. Модальное окно корзины / избранного
+  8. Виджет «Мастер онлайн»
+  9. Уведомления
+  10. Подвал сайта
+*/
+
+/* ===============================
+   1. Утилиты
+   =============================== */
+
+.is-hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+/* <button class="button"> не наследует шрифт сам, в отличие от <a class="button"> */
+button.button {
+  font: inherit;
+  line-height: 1.5;
+}
+
+/* ===============================
+   2. Тёмная тема
+   =============================== */
+
+/*
+  --color-white в проекте используется как «цвет текста на синем фоне»
+  (кнопки, активный пункт меню). В тёмной теме синий становится светлым,
+  поэтому текст на нём делаем тёмным — контраст сохраняется без правок
+  остальных стилей.
+*/
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0f1720;
+  --color-text: #e6edf3;
+  --color-muted: #9aa7b4;
+  --color-primary: #6cb0ff;
+  --color-primary-dark: #9cc9ff;
+  --color-border: #2a3644;
+  --color-surface: #16212c;
+  --color-surface-accent: #13283f;
+  --color-danger: #ff8a98;
+  --color-success: #4cc26a;
+  --color-success-bg: #12261a;
+  --color-white: #0b1620;
+}
+
+:root[data-theme="dark"] .order-dialog {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .form-field input,
+:root[data-theme="dark"] .form-field select,
+:root[data-theme="dark"] .form-field textarea {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* ===============================
+   3. Шапка: сетка и логотип
+   =============================== */
+
+/*
+  Телефон:      логотип | иконки
+                поиск
+                меню
+  Планшет 768+: логотип | поиск | иконки
+                меню
+  Десктоп 1024+: логотип | меню | поиск | иконки
+*/
+.site-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo   actions"
+    "search search"
+    "nav    nav";
+  align-items: center;
+  justify-content: normal;
+  gap: var(--space-sm) var(--space-md);
+  padding: 12px 16px;
+}
+
+.site-header__logo {
+  grid-area: logo;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+}
+
+.site-header__logo img {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.site-header__logo span {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-header__logo:hover span {
+  color: var(--color-primary);
+}
+
+.site-header__logo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.site-nav {
+  grid-area: nav;
+  width: auto;
+}
+
+.site-nav__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: 10px 14px;
+}
+
+.search-box {
+  grid-area: search;
+}
+
+.header-actions {
+  grid-area: actions;
+}
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    grid-template-columns: auto minmax(180px, 1fr) auto;
+    grid-template-areas:
+      "logo search actions"
+      "nav  nav    nav";
+    gap: var(--space-sm) var(--space-lg);
+    padding: 12px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header__inner {
+    grid-template-columns: auto auto minmax(180px, 1fr) auto;
+    grid-template-areas: "logo nav search actions";
+    padding: 12px 24px;
+  }
+
+  .site-nav__list {
+    justify-content: flex-start;
+  }
+
+  .search-box {
+    justify-self: end;
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+/* ===============================
+   4. Поиск
+   =============================== */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding-left: var(--space-md);
+  background-color: var(--color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:hover {
+  border-color: var(--color-primary);
+}
+
+.search-box:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* Фокус показывает рамка всего поля, отдельный контур не нужен */
+.search-input:focus,
+.search-input:focus-visible {
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--color-muted);
+}
+
+.search-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 1px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.search-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===============================
+   5. Кнопки-иконки и бейджи
+   =============================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.icon-circle-btn {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.icon-circle-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.icon-circle-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.icon-circle-btn[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.icon-circle-btn[aria-current="page"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.icon-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-surface);
+  border-radius: 999px;
+  padding: 0 4px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ===============================
+   6. Карточки товаров: действия
+   =============================== */
+
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.product-card__actions .button,
+.product-card__actions .product-card__button {
+  align-self: auto;
+  margin-top: 0;
+}
+
+.button--outline {
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.button--outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.product-card__actions .button {
+  min-height: 44px;
+}
+
+.product-card__fav {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.product-card__fav:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.product-card__fav:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.product-card__fav[aria-pressed="true"] {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.product-card__fav[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* ===============================
+   7. Модальное окно корзины / избранного
+   =============================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  background-color: rgb(0 0 0 / 0.5);
+  animation: overlay-in 0.18s ease-out;
+}
+
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.25);
+  animation: sheet-in 0.22s ease-out;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-close-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.modal-close-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-lg);
+  overscroll-behavior: contain;
+}
+
+.modal-foot {
+  display: grid;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+}
+
+.modal-foot:empty {
+  display: none;
+}
+
+.drawer-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.drawer-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.drawer-foot-actions .button {
+  flex: 1 1 140px;
+  min-height: 44px;
+  text-align: center;
+}
+
+.drawer-list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: start;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.drawer-item__img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  object-fit: cover;
+}
+
+.drawer-item__info {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.drawer-item__title {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.drawer-item__price {
+  color: var(--color-muted);
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  margin-top: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.qty button {
+  width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  color: var(--color-primary);
+}
+
+.qty button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+.qty__value {
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer-item__remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.drawer-item__remove:hover {
+  color: var(--color-danger);
+}
+
+.drawer-item__remove:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+.drawer-empty {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+  padding-block: var(--space-lg);
+}
+
+.drawer-empty p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .modal-overlay {
+    align-items: stretch;
+  }
+
+  .modal-card {
+    width: 420px;
+    max-height: none;
+    height: 100%;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    box-shadow: -8px 0 32px rgb(0 0 0 / 0.25);
+    animation-name: drawer-in;
+  }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(32px); opacity: 0; }
+}
+
+/* ===============================
+   8. Виджет «Мастер онлайн»
+   =============================== */
+
+.chat-widget {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.chat-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 20px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.chat-fab:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.chat-fab:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.chat-fab-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #2ecc71;
+  box-shadow: 0 0 0 2px var(--color-white);
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 32px));
+  height: min(520px, calc(100vh - 120px));
+  height: min(520px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
+  animation: chat-in 0.2s ease-out;
+}
+
+@keyframes chat-in {
+  from { transform: translateY(12px); opacity: 0; }
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.chat-head strong,
+.chat-head span {
+  display: block;
+}
+
+.chat-head span {
+  font-size: 13px;
+}
+
+.chat-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chat-close:hover {
+  background-color: rgb(255 255 255 / 0.2);
+}
+
+.chat-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md);
+  overscroll-behavior: contain;
+}
+
+.chat-msg {
+  max-width: 85%;
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  border-bottom-right-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.chat-msg a {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  font-weight: 700;
+}
+
+.chat-msg.is-typing {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.chat-msg.is-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  animation: typing 1s infinite ease-in-out;
+}
+
+.chat-msg.is-typing i:nth-child(2) { animation-delay: 0.15s; }
+.chat-msg.is-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+.chat-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.chat-quick-btn {
+  min-height: 36px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  padding: 0 14px;
+  background-color: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chat-quick-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.chat-quick-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 16px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.chat-form input:hover {
+  border-color: var(--color-primary);
+}
+
+.chat-form input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-form button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chat-form button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.chat-form button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* ===============================
+   9. Уведомления
+   =============================== */
+
+.toast-box {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  z-index: 1200;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  transform: translateX(-50%);
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-card,
+  .chat-panel,
+  .toast-box,
+  .chat-msg.is-typing i {
+    animation: none;
+  }
+}
+
+/* ===============================
+   10. Подвал сайта (kf-footer)
+   =============================== */
+
+.kf-footer {
+  margin-top: var(--space-xl);
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.kf-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  /* Нижний запас: плавающая кнопка чата не должна перекрывать «Наверх» */
+  padding: var(--space-xl) var(--space-lg) calc(var(--space-lg) + 72px);
+}
+
+.kf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl) var(--space-lg);
+}
+
+.kf-heading {
+  margin: 0 0 var(--space-md);
+  font-size: 18px;
+}
+
+.kf-contacts {
+  min-width: 0;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kf-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Бренд */
+
+.kf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.kf-logo img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.kf-logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.kf-logo:hover {
+  color: var(--color-primary);
+}
+
+.kf-brand-desc {
+  max-width: 36ch;
+  margin: var(--space-sm) 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.kf-metro,
+.kf-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kf-metro {
+  margin: 0;
+}
+
+.kf-metro .kf-icon,
+.kf-contact-list .kf-icon {
+  margin-top: 3px;
+  color: var(--color-primary);
+}
+
+/* Списки ссылок */
+
+.kf-list,
+.kf-contact-list,
+.kf-socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.kf-link .kf-icon {
+  color: var(--color-muted);
+}
+
+/* Пункт «Поменять тему» — кнопка, оформленная как ссылка */
+.kf-link--button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kf-link:hover,
+.kf-link:hover .kf-icon,
+.kf-link.is-active,
+.kf-link.is-active .kf-icon {
+  color: var(--color-primary);
+}
+
+.kf-link:focus-visible,
+.kf-logo:focus-visible,
+.kf-contact-link:focus-visible,
+.kf-social-btn:focus-visible,
+.kf-top-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Контакты */
+
+.kf-contact-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.kf-contact-link {
+  color: var(--color-text);
+}
+
+.kf-contact-link:hover {
+  color: var(--color-primary);
+}
+
+.kf-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.kf-social-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.kf-social-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Нижняя полоса */
+
+.kf-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+.kf-legal {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 75ch;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.kf-legal p {
+  margin: 0;
+}
+
+.kf-top-btn {
+  min-height: 44px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-lg);
+  background-color: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.kf-top-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+@media (min-width: 640px) {
+  .kf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .kf-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kf-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  }
+}
+
+/* =========================================================================
+   magicbanner.css — мозаичный баннер категорий для главной.
+   Подключать ПОСЛЕ style.css, responsive.css, shop-ui.css.
+   ========================================================================= */
+
+.magic-banner {
+  --mb-gap: clamp(10px, 1.5vw, 18px);
+  --mb-radius: var(--radius-lg, 12px);
+  --mb-toilet-accent: #d94b63;
+  --mb-bath-bg: #7fb4d7;
+  --mb-faucet-blue: #3456b3;
+  padding-block: clamp(16px, 3vw, 32px);
+}
+
+/* Тёмная тема: приглушаем акцентные цвета */
+:root[data-theme="dark"] .magic-banner {
+  --mb-toilet-accent: #8f3448;
+  --mb-bath-bg: #356b8c;
+  --mb-faucet-blue: #24408a;
+}
+
+.magic-banner__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "toilets"
+    "baths"
+    "faucets"
+    "shower"
+    "sinks";
+  gap: var(--mb-gap);
+}
+
+/* ===============================
+   Базовая карточка
+   =============================== */
+
+.mb-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--mb-radius);
+  padding: clamp(14px, 2.2vw, 24px);
+  background-color: var(--color-surface, #f7f7f7);
+  color: var(--color-text, #222);
+  isolation: isolate;
+}
+
+.mb-card__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-sm, 8px);
+  align-content: start;
+}
+
+.mb-card__title {
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.15;
+}
+
+.mb-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mb-card__title a:hover {
+  color: var(--color-primary, #0057b8);
+  text-decoration: none;
+}
+
+.mb-card__menu {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13px, 1.4vw, 15px);
+}
+
+.mb-card__menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mb-card__menu a:hover {
+  color: var(--color-primary, #0057b8);
+  text-decoration: underline;
+}
+
+.mb-card__img {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: 65%;
+  max-height: 90%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mb-card a:focus-visible,
+.magic-banner__links a:focus-visible {
+  outline: 2px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+/* ===============================
+   Унитазы
+   =============================== */
+
+.mb-card--toilets {
+  grid-area: toilets;
+  min-height: 190px;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface, #f7f7f7) 0 58%,
+    var(--mb-toilet-accent) 58% 100%
+  );
+}
+
+.mb-card--toilets .mb-card__content {
+  max-width: 58%;
+}
+
+.mb-card--toilets .mb-card__img {
+  top: 50%;
+  right: 20px;
+  width: min(46%, 260px);
+  max-height: 85%;
+  transform: translateY(-50%);
+}
+
+/* ===============================
+   Ванны
+   =============================== */
+
+.mb-card--baths {
+  grid-area: baths;
+  min-height: 260px;
+  background: var(--mb-bath-bg);
+  color: #fff;
+}
+
+.mb-card--baths .mb-card__content {
+  max-width: 55%;
+}
+
+.mb-card--baths .mb-card__menu a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.mb-card--baths .mb-card__img {
+  right: 0%;
+  bottom: 8%;
+  width: 78%;
+  max-height: 96%;
+}
+
+/* ===============================
+   Смесители
+   =============================== */
+
+.mb-card--faucets {
+  grid-area: faucets;
+  min-height: 260px;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface, #f7f7f7) 0 38%,
+    var(--mb-faucet-blue) 38% 100%
+  );
+}
+
+.mb-card--faucets .mb-card__content {
+  max-width: 100%;
+}
+
+.mb-card--faucets .mb-card__img {
+  left: 50%;
+  bottom: 1%;
+  width: 72%;
+  max-height: 70%;
+  transform: translateX(-50%);
+}
+
+/* ===============================
+   Душ и Раковины
+   =============================== */
+
+.mb-card--shower,
+.mb-card--sinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm, 8px);
+  min-height: 180px;
+  background: var(--color-surface, #f7f7f7);
+  text-align: center;
+}
+
+.mb-card--shower {
+  grid-area: shower;
+}
+
+.mb-card--sinks {
+  grid-area: sinks;
+}
+
+.mb-card--shower .mb-card__img,
+.mb-card--sinks .mb-card__img {
+  position: static;
+  order: 1;
+  max-width: min(70%, 220px);
+  max-height: 130px;
+  margin-inline: auto;
+}
+
+.mb-card--shower .mb-card__content,
+.mb-card--sinks .mb-card__content {
+  order: 2;
+  justify-items: center;
+}
+
+/* ===============================
+   Быстрые ссылки
+   =============================== */
+
+.magic-banner__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm, 8px);
+  margin-top: var(--mb-gap);
+}
+
+.magic-banner__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.magic-banner__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 999px;
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, #222);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.magic-banner__links a:hover {
+  border-color: var(--color-primary, #0057b8);
+  color: var(--color-primary, #0057b8);
+}
+
+.magic-banner__showall {
+  margin-left: auto;
+  color: var(--color-primary, #0057b8);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.magic-banner__showall:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   Адаптив: планшет
+   =============================== */
+
+@media (min-width: 640px) {
+  .magic-banner__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "toilets baths"
+      "shower  baths"
+      "sinks   faucets";
+  }
+
+  .mb-card--baths {
+    min-height: 100%;
+  }
+
+  .mb-card--faucets {
+    min-height: 220px;
+  }
+}
+
+/* ===============================
+   Адаптив: десктоп
+   =============================== */
+
+@media (min-width: 1024px) {
+  .magic-banner__grid {
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr)
+      minmax(0, 1.35fr)
+      minmax(0, 0.75fr);
+    grid-template-areas:
+      "toilets toilets baths faucets"
+      "shower  sinks  baths faucets";
+  }
+
+  .mb-card--toilets {
+    min-height: 190px;
+  }
+
+  .mb-card--shower,
+  .mb-card--sinks {
+    min-height: 180px;
+  }
+
+  .mb-card--baths {
+    min-height: 380px;
+  }
+
+  .mb-card--faucets {
+    min-height: 380px;
+  }
+}
+
+/* ===============================
+   Мелкие экраны: чуть больше места тексту
+   =============================== */
+
+@media (max-width: 479px) {
+  .mb-card--toilets .mb-card__content {
+    max-width: 64%;
+  }
+
+  .mb-card--baths .mb-card__content {
+    max-width: 60%;
+  }
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  transition: opacity 420ms ease, transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.theme-toggle__icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.55);
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.55);
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(root) {
+  animation-name: theme-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: theme-fade-in;
+}
+
+@keyframes theme-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes theme-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__icon {
+    transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,267 @@
+/* =========================================================================
+   about.css — страница «О нас» (about.html).
+   Подключать после style.css. Содержание:
+   1. Вводный блок
+   2. Блок «Как мы работаем»: заголовок и сетка шагов
+   3. Карточка шага
+   4. Блок «Обратная связь»
+   ========================================================================= */
+
+/* ===============================
+   1. Вводный блок
+   =============================== */
+
+.about-intro {
+  padding-block: 0 var(--space-lg);
+}
+
+.about-intro__title {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.15;
+}
+
+.about-intro__text {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(15px, 1.3vw, 17px);
+}
+
+/* ===============================
+   2. Блок «Как мы работаем»
+   =============================== */
+
+.page-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-block: 0 var(--space-xl);
+}
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+}
+
+.section-sub {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   3. Карточка шага
+   =============================== */
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  min-height: 194px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step-card h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.3;
+}
+
+.step-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(14px, 1.2vw, 15px);
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .step-card {
+  background-color: var(--color-surface);
+}
+
+/* ===============================
+   4. Блок «Обратная связь»
+   =============================== */
+
+.about-feedback {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  gap: var(--space-sm);
+  justify-items: start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+}
+
+:root[data-theme="dark"] .about-feedback {
+  background-color: var(--color-surface);
+}
+
+.about-feedback h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 26px);
+}
+
+.about-feedback p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.about-feedback .button {
+  margin-top: var(--space-xs);
+}
+
+.about-feedback .button:hover {
+  color: var(--color-white);
+}
+
+/* ===============================
+   5. Частые вопросы
+   =============================== */
+
+.about-faq {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.about-faq__header h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.about-faq__header {
+  position: static;
+  z-index: auto;
+  background-color: transparent;
+}
+
+.about-faq__header p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(16px, 1.8vw, 20px);
+}
+
+.about-faq__list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.about-faq__item {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-faq__item:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+}
+
+.about-faq__item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: var(--space-md) 72px var(--space-md) var(--space-md);
+  color: var(--color-text);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.about-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-faq__item summary::after {
+  position: absolute;
+  top: 50%;
+  right: var(--space-md);
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  content: "+";
+  font-size: 24px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.about-faq__item[open] summary::after {
+  content: "−";
+}
+
+.about-faq__item summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.about-faq__item > p {
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-md);
+  color: var(--color-muted);
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.55;
+}
+
+:root[data-theme="dark"] .about-faq__item {
+  background-color: var(--color-surface);
+}

@@ -1,0 +1,13 @@
+@import '../css/style.css';
+@import '../css/catalog.css';
+@import '../css/about.css';
+@import '../css/why-us.css';
+@import '../css/discounts.css';
+@import '../css/delivery.css';
+@import '../css/contacts.css';
+
+/* React-specific helpers */
+.react-page { min-height: 50vh; }
+.catalog-card__props { margin: 12px 0; }
+.drawer-empty { color: var(--color-text-muted, #777); }
+.chat-form button:disabled { cursor: not-allowed; opacity: 0.55; }

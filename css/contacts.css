@@ -1,0 +1,155 @@
+.contacts-page {
+  width: min(100% - 32px, 1200px);
+  margin: 0 auto var(--space-xl);
+}
+
+.contacts-page > * {
+  width: 100%;
+}
+
+.contacts-page .breadcrumbs {
+  width: 100%;
+}
+
+.contacts-page__header {
+  position: static;
+  margin: var(--space-lg) 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.contacts-page__header h1 {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.contacts-page__header p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.contacts-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.contacts-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+}
+
+.contacts-card h2,
+.contacts-route h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 20px;
+}
+
+.contacts-card p,
+.contacts-route p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.contacts-card a {
+  color: inherit;
+}
+
+.contacts-card a:hover {
+  color: var(--color-primary);
+}
+
+.contacts-route {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.contacts-route__steps {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-left: 1.4rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.contacts-route__steps li {
+  padding-left: var(--space-xs);
+}
+
+.contacts-map {
+  width: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.contacts-map iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  border: 0;
+}
+
+.contacts-socials {
+  margin-top: var(--space-xl);
+}
+
+.contacts-socials h2 {
+  margin: 0 0 var(--space-md);
+  font-size: clamp(20px, 2.6vw, 26px);
+}
+
+.contacts-socials__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--space-md);
+}
+
+.contacts-socials__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 60px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contacts-socials__link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.contacts-socials__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.contacts-socials__link .kf-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+}
+
+@media (max-width: 760px) {
+  .contacts-route {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacts-map {
+    min-height: 420px;
+  }
+}

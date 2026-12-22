@@ -1,0 +1,419 @@
+/* =========================================================================
+   discounts.css — товарные секции главной: «Товары со скидкой», «Новинки»,
+   «Хиты продаж». В каждой 1 большая + 2 малые карточки.
+   Подключать после why-us.css.
+
+   Цвет верхней полосы задаётся модификатором секции:
+     .discounts            — голубой  #7fb4d7 (скидки)
+     .discounts--new       — синий    #3456b3 (новинки)
+     .discounts--hits      — красный  #d94b63 (хиты продаж)
+   Те же цвета и их тёмные варианты использует мозаичный баннер категорий.
+   ========================================================================= */
+
+/* ===============================
+   1. Секция и цветная полоса
+   =============================== */
+
+.discounts {
+  --pad: clamp(14px, 2.2vw, 24px);
+  --gap: clamp(14px, 1.5vw, 18px);
+  --band: #7fb4d7;
+  /* Полоса закрывает шапку секции и немного заходит под карточки */
+  --band-h: calc(var(--pad) * 2 + 84px);
+  --sale: #c4324f; /* плашка скидки, белый текст: контраст 5.4:1 */
+  --sale-text: #c4324f; /* старая цена */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--pad);
+  background-color: var(--color-surface, #f7f7f7);
+}
+
+.discounts--new {
+  --band: #3456b3;
+}
+
+.discounts--hits {
+  --band: #d94b63;
+}
+
+/* Тёмная тема: приглушённые варианты, как в баннере категорий */
+:root[data-theme="dark"] .discounts {
+  --band: #1f3b4d;
+  --sale: #8f3448;
+  --sale-text: var(--color-danger, #ff8a98);
+}
+
+:root[data-theme="dark"] .discounts--new {
+  --band: #24408a;
+}
+
+:root[data-theme="dark"] .discounts--hits {
+  --band: #8f3448;
+}
+
+.discounts::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--band-h);
+  background-color: var(--band);
+  z-index: -1;
+}
+
+.discounts__inner {
+  width: 100%;
+}
+
+/* ===============================
+   2. Шапка секции
+   =============================== */
+
+.discounts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 16px);
+  min-height: 44px;
+  margin-bottom: var(--pad);
+  color: #fff;
+}
+
+.discounts__title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.15;
+}
+
+.discounts__showall {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 999px;
+  padding: 0 18px;
+  color: #fff;
+  font-size: clamp(14px, 1.3vw, 16px);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.discounts__showall:hover {
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+
+.discounts__showall:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ===============================
+   3. Сетка
+   =============================== */
+
+.discounts__board {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.discounts__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+/* Планшет: большая карточка на всю ширину, две малые под ней */
+@media (min-width: 640px) and (max-width: 899px) {
+  .discounts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discount-card--big {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Десктоп: 1 большая + 2 малые в один ряд */
+@media (min-width: 900px) {
+  .discounts__grid {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* ===============================
+   4. Карточка товара
+   =============================== */
+
+/* Перекрываем общие .product-card из style.css */
+.discounts .product-card.discount-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--pad);
+  background-color: var(--color-bg, #fff);
+  transform-origin: center;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .discounts .product-card.discount-card:hover {
+    z-index: 1;
+    border-color: var(--color-primary, #0057b8);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.1);
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discounts .product-card.discount-card {
+    transition: none;
+  }
+}
+
+/* Фото товаров — на белом фоне, поэтому подложка белая и в тёмной теме */
+.discount-card__media {
+  position: relative;
+  display: block;
+  height: clamp(150px, 18vw, 190px);
+  margin-bottom: var(--space-md, 16px);
+  border-radius: var(--radius-md, 8px);
+  background-color: #fff;
+}
+
+.discount-card__media a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.discount-card__media a:focus-visible {
+  outline: 2px solid var(--color-primary, #0057b8);
+  outline-offset: -2px;
+}
+
+.discount-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-sm, 8px);
+  object-fit: contain;
+}
+
+.discount-card--big .discount-card__media {
+  height: clamp(200px, 26vw, 300px);
+}
+
+.discount-card__viewers {
+  position: relative;
+  background-color: #7fb4d7;
+  color: #fff;
+  cursor: help;
+}
+
+.discounts .catalog-card__flags {
+  right: 60px;
+  width: auto;
+  z-index: 3;
+  flex-wrap: nowrap;
+}
+
+.discounts .catalog-card__flags::after {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: var(--radius-sm, 6px);
+  padding: 8px 10px;
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, #222);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  content: attr(data-tooltip);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.discounts .catalog-card__flags:has(.discount-card__viewers:hover)::after,
+.discounts .catalog-card__flags:has(.discount-card__viewers:focus-visible)::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Категория и подкатегория — как в карточке каталога */
+.discount-card__kicker {
+  margin: 0 0 4px;
+  color: var(--color-muted, #666);
+  font-size: 13px;
+}
+
+/* Название */
+.discount-card__title {
+  margin: 0 0 var(--space-sm, 8px);
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.discount-card--big .discount-card__title {
+  font-size: clamp(17px, 1.7vw, 20px);
+}
+
+.discount-card__title a {
+  color: var(--color-text, #222);
+  text-decoration: none;
+}
+
+.discount-card__title a:hover {
+  color: var(--color-primary, #0057b8);
+  text-decoration: underline;
+}
+
+.discount-card__title a:focus-visible {
+  outline: 2px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+/* Характеристики */
+.discount-card__props {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 var(--space-md, 16px);
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted, #666);
+  font-size: clamp(13px, 1.1vw, 14px);
+  line-height: 1.45;
+}
+
+/* ===============================
+   5. Цена и кнопки
+   =============================== */
+
+.discount-card__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 16px);
+  margin-top: auto;
+}
+
+.discount-card__prices {
+  display: grid;
+  gap: 6px;
+}
+
+.discount-card__old-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discount-card__badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  background-color: var(--sale);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.discount-card__old-price {
+  color: var(--sale-text);
+  font-size: 14px;
+  text-decoration: line-through;
+}
+
+.discount-card__price {
+  margin: 0;
+  color: var(--color-text, #222);
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.discount-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm, 8px);
+}
+
+.discount-card__actions .button {
+  flex: 1 1 auto;
+  align-self: auto;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Большая карточка достаточно широка: цена слева, кнопки справа */
+@media (min-width: 640px) {
+  .discount-card--big .discount-card__bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .discount-card--big .discount-card__actions {
+    flex: none;
+  }
+
+  .discount-card--big .discount-card__actions .button {
+    flex: none;
+    padding-inline: 20px;
+  }
+}
+
+/* ===============================
+   6. Кнопка «в избранное»
+   =============================== */
+
+/* Лежит в углу фото; база .product-card__fav — в разделе 6 shop-ui */
+.discount-card__fav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  border-color: #d7dee6;
+  background-color: #fff;
+  color: #5b6773;
+}
+
+.discount-card__fav:hover,
+.discount-card__fav[aria-pressed="true"] {
+  border-color: #c4324f;
+  color: #c4324f;
+}
